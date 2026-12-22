@@ -1,0 +1,20 @@
+{
+  "name": "Pagirvu Nanbar · பகிர்வு நண்பர்",
+  "short_name": "Pagirvu",
+  "description": "Closed-circle neighbourhood tool and skill sharing in Tamil and English. No ads, no tracking, no payments.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#165B4C",
+  "lang": "ta",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

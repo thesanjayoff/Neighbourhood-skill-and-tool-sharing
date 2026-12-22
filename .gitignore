@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-server/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
+coverage/
+# Ignore any local AI tool configs
+.claude/
+.gemini/
+.agents/
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+.mcp.json

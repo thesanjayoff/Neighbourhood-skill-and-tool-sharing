@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-muted: #EFECE4;
+  --border: #E5E0D6;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --primary: #165B4C;
+  --primary-dark: #10453A;
+  --primary-soft: #E6F2EE;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --rose: #9F1239;
+  --rose-soft: #FFF1F2;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Large accessible touch targets on low-end Android phones */
+button, a, select, input, textarea {
+  touch-action: manipulation;
+}
+
+.touch-target {
+  min-height: 48px;
+}
+
+:focus-visible {
+  outline: 3px solid #D97706;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}

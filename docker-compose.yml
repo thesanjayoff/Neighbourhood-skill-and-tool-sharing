@@ -1,0 +1,17 @@
+services:
+  pagirvu-nanbar:
+    build: .
+    container_name: pagirvu-nanbar
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATA_DIR=/data
+      - SEED_DEMO=true
+      - SESSION_SECRET=${SESSION_SECRET:-change-me-in-production-32chars-min}
+    volumes:
+      - pagirvu-data:/data
+
+volumes:
+  pagirvu-data:

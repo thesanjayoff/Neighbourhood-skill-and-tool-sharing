@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Pagirvu Nanbar">
+  <rect width="192" height="192" rx="40" fill="#165B4C"/>
+  <circle cx="96" cy="96" r="56" fill="none" stroke="#F7F5F0" stroke-width="10" stroke-dasharray="140 28" stroke-linecap="round"/>
+  <path d="M96 52 L134 84 V128 C134 134 130 138 124 138 H68 C62 138 58 134 58 128 V84 Z" fill="#F7F5F0"/>
+  <path d="M84 138 V106 C84 100 88 96 94 96 H98 C104 96 108 100 108 106 V138 Z" fill="#165B4C"/>
+  <circle cx="132" cy="58" r="14" fill="#D97706"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "@pagirvu/reminder-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency reminder engine with quiet hours, snooze limits, escalation, digests, and RFC 5545 iCalendar feeds (reused from @veedu/reminder-engine).",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT"
+}
