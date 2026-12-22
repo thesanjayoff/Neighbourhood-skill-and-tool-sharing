@@ -34,6 +34,7 @@ describe('Tamil search & transliteration', () => {
     expect(matchBilingualQuery('eani', ladderFields)).toBeGreaterThan(30);
     expect(matchBilingualQuery('eni', ladderFields)).toBeGreaterThan(30);
     expect(matchBilingualQuery('ஏணி', ladderFields)).toBeGreaterThan(80);
+    expect(matchBilingualQuery('eani', ['Vacuum Cleaner Wet & Dry', 'தூசி உறிஞ்சி'])).toBe(0);
   });
 
   it('builds search tokens including bilingual synonyms', () => {

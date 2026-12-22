@@ -142,12 +142,17 @@ export function buildSearchTokens(fields: Array<string | null | undefined>): str
   for (const w of folded.split(' ')) {
     if (w) tokenSet.add(w);
   }
+  const normWords = new Set(norm.split(' ').filter(Boolean));
+  const foldedWords = new Set(folded.split(' ').filter(Boolean));
   for (const [key, list] of Object.entries(BILINGUAL_SYNONYMS)) {
     const allTerms = [key, ...list];
     const hit = allTerms.some((t) => {
       const tn = normalizeText(t);
       const tf = phoneticFold(t);
-      return (tn && norm.includes(tn)) || (tf && folded.includes(tf));
+      return (
+        (tn && (normWords.has(tn) || (tn.length >= 5 && norm.includes(tn)))) ||
+        (tf && (foldedWords.has(tf) || (tf.length >= 6 && folded.includes(tf))))
+      );
     });
     if (hit) {
       for (const term of allTerms) {
@@ -170,12 +175,15 @@ export function matchBilingualQuery(query: string, fields: Array<string | null |
   const qFolded = phoneticFold(query);
   const haystack = fields.filter(Boolean).join(' ');
   const hNorm = normalizeText(haystack);
+  const hNormWords = new Set(hNorm.split(' ').filter(Boolean));
   const hTokens = buildSearchTokens(fields);
   const hJoined = hTokens.join(' ');
+  const hWordSet = new Set(hTokens.flatMap((t) => t.split(' ')).filter(Boolean));
 
-  if (hNorm.includes(qNorm)) return 100;
-  if (qTranslit && hJoined.includes(qTranslit)) return 85;
-  if (qFolded && hJoined.includes(qFolded)) return 75;
+  if (hNormWords.has(qNorm) || (qNorm.includes(' ') && hNorm.includes(qNorm))) return 100;
+  if (qNorm.length >= 5 && hNorm.includes(qNorm)) return 95;
+  if (qTranslit && (hWordSet.has(qTranslit) || (qTranslit.length >= 5 && hJoined.includes(qTranslit)))) return 90;
+  if (qFolded && (hWordSet.has(qFolded) || (qFolded.length >= 5 && hJoined.includes(qFolded)))) return 80;
 
   const words = qNorm.split(' ').filter((w) => w.length >= 2);
   if (!words.length) return 0;
@@ -185,9 +193,10 @@ export function matchBilingualQuery(query: string, fields: Array<string | null |
     const wf = phoneticFold(w);
     const wt = transliterateTamil(w);
     if (
-      hNorm.includes(w) ||
-      (wt && hJoined.includes(wt)) ||
-      (wf && wf.length >= 2 && hJoined.includes(wf))
+      hNormWords.has(w) ||
+      (w.length >= 5 && hNorm.includes(w)) ||
+      (wt && (hWordSet.has(wt) || (wt.length >= 5 && hJoined.includes(wt)))) ||
+      (wf && (hWordSet.has(wf) || (wf.length >= 5 && hJoined.includes(wf))))
     ) {
       hits += 1;
     } else {
