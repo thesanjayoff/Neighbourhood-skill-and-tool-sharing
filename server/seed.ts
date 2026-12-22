@@ -219,7 +219,7 @@ export function seedDemoData(db: DatabaseSync): void {
       JSON.stringify(accessories),
       ownerId,
       isAssoc ? 1 : 0,
-      isAssoc ? 'usr_a103' : null,
+      isAssoc ? userIds[2] : null,
       category === 'books' ? 14 : category === 'medical_aids' ? 14 : 3,
       riskTier === 'high' ? 1 : 0,
       isAssoc ? 0 : 1,
@@ -239,34 +239,34 @@ export function seedDemoData(db: DatabaseSync): void {
   // Maintenance logs for Association Shelf items
   db.prepare(
     `INSERT INTO maintenance_logs (id, circle_id, item_id, logged_by, entry_type, note, cost_note, next_due_date, created_at)
-     VALUES (?, 'circ_kaveri', 'itm_053', 'usr_a103', 'inspection', 'Wheel brakes oiled and tyres checked.', 'No cost', ?, ?)`,
-  ).run('mnt_001', addDays(today, 60), now);
+     VALUES (?, 'circ_kaveri', 'itm_053', ?, 'inspection', 'Wheel brakes oiled and tyres checked.', 'No cost', ?, ?)`,
+  ).run('mnt_001', userIds[2], addDays(today, 60), now);
   db.prepare(
     `INSERT INTO maintenance_logs (id, circle_id, item_id, logged_by, entry_type, note, cost_note, next_due_date, created_at)
-     VALUES (?, 'circ_kaveri', 'itm_056', 'usr_a103', 'repair', 'Replaced 2 worn masonry drill bits.', '₹220 from association petty cash', ?, ?)`,
-  ).run('mnt_002', addDays(today, 90), now);
+     VALUES (?, 'circ_kaveri', 'itm_056', ?, 'repair', 'Replaced 2 worn masonry drill bits.', '₹220 from association petty cash', ?, ?)`,
+  ).run('mnt_002', userIds[2], addDays(today, 90), now);
 
   // 5. 15 Skills (offers & requests)
-  const skillsData: Array<[string, 'offer' | 'request', SkillCategory, string, string, string, string, 'free' | 'volunteer' | 'own_rate', string, string, boolean, boolean]> = [
-    ['usr_a101', 'offer', 'form_filling', 'TN e-Sevai & Senior Form Filling', 'இ-சேவை & முதியோர் படிவ உதவி', 'Help with ration card, pension, and online municipal forms.', 'Weekends 10am–1pm', 'volunteer', '', 'Never share OTPs or bank PINs.', false, false],
-    ['usr_a102', 'offer', 'repairs', 'Basic Plumbing & Tap Washer Swap', 'குழாய் & வாஷர் சரிசெய்தல்', 'Simple dripping taps, flush tank float checks.', 'Evenings 6–8pm', 'free', '', 'Major electrical or pressurized work should use a licensed professional.', false, true],
-    ['usr_a104', 'offer', 'tutoring', 'Class 6–10 Maths Mentoring', '6–10 வகுப்பு கணிதம் வழிகாட்டல்', 'Friendly homework help in clubhouse library.', 'Tue & Thu 5–6:30pm', 'volunteer', '', 'Shared space tutoring only. No vetting/certification implied.', true, false],
-    ['usr_a105', 'offer', 'tailoring', 'Blouse & Hem Alteration', 'ஜாக்கெட் & துணி தையல் உதவி', 'Simple stitching, zips, and school uniform hems.', 'Sat afternoons', 'own_rate', '₹100–250 agreed directly (no app fee)', 'Bring thread matching fabric.', false, true],
-    ['usr_a201', 'offer', 'computer_help', 'Smartphone & Laptop Cleanup', 'மொபைல் & கணினி உதவி', 'UPI safety tips, backup setup, printer wifi help.', 'Sundays', 'free', '', 'Always keep personal passwords private.', false, true],
-    ['usr_a202', 'offer', 'language_practice', 'Spoken Tamil Practice for Newcomers', 'புதியவர்களுக்கு தமிழ் பேச்சு பயிற்சி', 'Casual 30-min evening courtyard chats.', 'Wed & Fri 6:30pm', 'free', '', '', false, true],
-    ['usr_a301', 'offer', 'cooking', 'Traditional Millet & Filter Coffee Demo', 'சிறுதானிய சமையல் & பில்டர் காபி', 'Sharing family recipes with neighbours.', 'Monthly Sunday', 'free', '', 'Check food allergies in advance.', false, false],
-    ['usr_a302', 'offer', 'gardening', 'Terrace Composting & Pest Care', 'மாடி தோட்டம் & இயற்கை உரம்', 'Neem oil sprays and soil mix guidance.', 'Sat mornings', 'volunteer', '', '', false, true],
-    ['usr_a401', 'offer', 'pet_care', 'Weekend Dog Walking (Courtyard)', 'செல்லப்பிராணி நடை உதவி', 'Evening walks inside Kaveri Enclave campus.', 'Sat–Sun 6:30pm', 'own_rate', '₹150/walk agreed privately', 'Leash required at all times.', false, false],
-    ['usr_b101', 'offer', 'tutoring', 'Spoken English Reading Club (Kids)', 'குழந்தைகள் ஆங்கில வாசிப்பு குழு', 'Storytelling circle in Block B courtyard.', 'Sundays 10am', 'volunteer', '', 'Parent presence welcome in shared space.', true, false],
-    ['usr_b201', 'offer', 'repairs', 'Bicycle Brake & Chain Tune-up', 'சைக்கிள் பிரேக் & செயின் சீரமைப்பு', 'Oiling, puncture patch, brake wire tweak.', 'Weekends', 'free', '', '', false, true],
-    ['usr_b202', 'offer', 'form_filling', 'Income Tax Basics Guidance (Not Filing)', 'வரி விவர புரிதல் உதவி', 'Explain Form-16 sections for youngsters.', 'By request', 'free', '', 'Not certified tax/legal advice.', false, false],
-    ['usr_c101', 'request', 'computer_help', 'Need help installing Tamil keyboard on phone', 'போனில் தமிழ் விசைப்பலகை அமைக்க உதவி', 'For my mother’s Android phone.', 'Any evening', 'free', '', '', false, false],
-    ['usr_c201', 'request', 'tailoring', 'Need curtain length alteration', 'திரைச்சீலை நீளம் குறைக்க உதவி', '4 cotton curtains before Pongal.', 'This week', 'own_rate', 'Happy to pay directly', '', false, true],
-    ['usr_d101', 'request', 'gardening', 'Want advice on jasmine plant yellowing', 'மல்லிகை செடி இலை மஞ்சள் ஆலோசனை', 'Balcony facing east.', 'Weekend', 'free', '', '', false, true],
+  const skillsData: Array<[number, 'offer' | 'request', SkillCategory, string, string, string, string, 'free' | 'volunteer' | 'own_rate', string, string, boolean, boolean]> = [
+    [0, 'offer', 'form_filling', 'TN e-Sevai & Senior Form Filling', 'இ-சேவை & முதியோர் படிவ உதவி', 'Help with ration card, pension, and online municipal forms.', 'Weekends 10am–1pm', 'volunteer', '', 'Never share OTPs or bank PINs.', false, false],
+    [1, 'offer', 'repairs', 'Basic Plumbing & Tap Washer Swap', 'குழாய் & வாஷர் சரிசெய்தல்', 'Simple dripping taps, flush tank float checks.', 'Evenings 6–8pm', 'free', '', 'Major electrical or pressurized work should use a licensed professional.', false, true],
+    [2, 'offer', 'tutoring', 'Class 6–10 Maths Mentoring', '6–10 வகுப்பு கணிதம் வழிகாட்டல்', 'Friendly homework help in clubhouse library.', 'Tue & Thu 5–6:30pm', 'volunteer', '', 'Shared space tutoring only. No vetting/certification implied.', true, false],
+    [3, 'offer', 'tailoring', 'Blouse & Hem Alteration', 'ஜாக்கெட் & துணி தையல் உதவி', 'Simple stitching, zips, and school uniform hems.', 'Sat afternoons', 'own_rate', '₹100–250 agreed directly (no app fee)', 'Bring thread matching fabric.', false, true],
+    [4, 'offer', 'computer_help', 'Smartphone & Laptop Cleanup', 'மொபைல் & கணினி உதவி', 'UPI safety tips, backup setup, printer wifi help.', 'Sundays', 'free', '', 'Always keep personal passwords private.', false, true],
+    [5, 'offer', 'language_practice', 'Spoken Tamil Practice for Newcomers', 'புதியவர்களுக்கு தமிழ் பேச்சு பயிற்சி', 'Casual 30-min evening courtyard chats.', 'Wed & Fri 6:30pm', 'free', '', '', false, true],
+    [6, 'offer', 'cooking', 'Traditional Millet & Filter Coffee Demo', 'சிறுதானிய சமையல் & பில்டர் காபி', 'Sharing family recipes with neighbours.', 'Monthly Sunday', 'free', '', 'Check food allergies in advance.', false, false],
+    [7, 'offer', 'gardening', 'Terrace Composting & Pest Care', 'மாடி தோட்டம் & இயற்கை உரம்', 'Neem oil sprays and soil mix guidance.', 'Sat mornings', 'volunteer', '', '', false, true],
+    [8, 'offer', 'pet_care', 'Weekend Dog Walking (Courtyard)', 'செல்லப்பிராணி நடை உதவி', 'Evening walks inside Kaveri Enclave campus.', 'Sat–Sun 6:30pm', 'own_rate', '₹150/walk agreed privately', 'Leash required at all times.', false, false],
+    [9, 'offer', 'tutoring', 'Spoken English Reading Club (Kids)', 'குழந்தைகள் ஆங்கில வாசிப்பு குழு', 'Storytelling circle in Block B courtyard.', 'Sundays 10am', 'volunteer', '', 'Parent presence welcome in shared space.', true, false],
+    [12, 'offer', 'repairs', 'Bicycle Brake & Chain Tune-up', 'சைக்கிள் பிரேக் & செயின் சீரமைப்பு', 'Oiling, puncture patch, brake wire tweak.', 'Weekends', 'free', '', '', false, true],
+    [13, 'offer', 'form_filling', 'Income Tax Basics Guidance (Not Filing)', 'வரி விவர புரிதல் உதவி', 'Explain Form-16 sections for youngsters.', 'By request', 'free', '', 'Not certified tax/legal advice.', false, false],
+    [20, 'request', 'computer_help', 'Need help installing Tamil keyboard on phone', 'போனில் தமிழ் விசைப்பலகை அமைக்க உதவி', 'For my mother’s Android phone.', 'Any evening', 'free', '', '', false, false],
+    [22, 'request', 'tailoring', 'Need curtain length alteration', 'திரைச்சீலை நீளம் குறைக்க உதவி', '4 cotton curtains before Pongal.', 'This week', 'own_rate', 'Happy to pay directly', '', false, true],
+    [30, 'request', 'gardening', 'Want advice on jasmine plant yellowing', 'மல்லிகை செடி இலை மஞ்சள் ஆலோசனை', 'Balcony facing east.', 'Weekend', 'free', '', '', false, true],
   ];
 
   for (let i = 0; i < skillsData.length; i++) {
-    const [memberId, kind, category, titleEn, titleTa, description, availability, rateType, rateNote, safetyScopeNote, involvesMinors, swapPreferred] = skillsData[i];
+    const [memberIdx, kind, category, titleEn, titleTa, description, availability, rateType, rateNote, safetyScopeNote, involvesMinors, swapPreferred] = skillsData[i];
     db.prepare(
       `INSERT INTO skills (
         id, circle_id, member_id, kind, category, title_en, title_ta, description,
@@ -275,7 +275,7 @@ export function seedDemoData(db: DatabaseSync): void {
       ) VALUES (?, 'circ_kaveri', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?)`,
     ).run(
       `skl_${String(i + 1).padStart(3, '0')}`,
-      memberId, kind, category, titleEn, titleTa, description, availability,
+      userIds[memberIdx], kind, category, titleEn, titleTa, description, availability,
       rateType, rateNote, safetyScopeNote, involvesMinors ? 1 : 0, swapPreferred ? 1 : 0, now,
     );
   }
@@ -287,8 +287,8 @@ export function seedDemoData(db: DatabaseSync): void {
       id, circle_id, item_id, borrower_id, owner_id, start_date, due_date, status,
       safety_acknowledged, first_loan_disclaimer_ack, pickup_condition, pickup_checklist_json,
       pickup_owner_confirmed_at, pickup_borrower_confirmed_at, created_at, updated_at
-    ) VALUES (?, 'circ_kaveri', 'itm_001', 'usr_b201', 'usr_a101', ?, ?, 'handed_over', 1, 1, 'Clean, all bits present', ?, ?, ?, ?, ?)`,
-  ).run('ln_active_1', addDays(today, -1), addDays(today, 2), JSON.stringify(['Chuck key', '8 drill bits', 'Carry case']), now, now, now, now);
+    ) VALUES (?, 'circ_kaveri', 'itm_001', ?, ?, ?, ?, 'handed_over', 1, 1, 'Clean, all bits present', ?, ?, ?, ?, ?)`,
+  ).run('ln_active_1', userIds[12], userIds[0], addDays(today, -1), addDays(today, 2), JSON.stringify(['Chuck key', '8 drill bits', 'Carry case']), now, now, now, now);
 
   // Overdue loan (gentle reminder demo!)
   db.prepare(
@@ -296,8 +296,8 @@ export function seedDemoData(db: DatabaseSync): void {
       id, circle_id, item_id, borrower_id, owner_id, start_date, due_date, status,
       safety_acknowledged, first_loan_disclaimer_ack, pickup_condition, pickup_checklist_json,
       pickup_owner_confirmed_at, pickup_borrower_confirmed_at, created_at, updated_at
-    ) VALUES (?, 'circ_kaveri', 'itm_053', 'usr_a201', NULL, ?, ?, 'overdue', 1, 1, 'Good, brakes tight', ?, ?, ?, ?, ?)`,
-  ).run('ln_overdue_1', addDays(today, -16), addDays(today, -2), JSON.stringify(['Footrests']), now, now, now, now);
+    ) VALUES (?, 'circ_kaveri', 'itm_053', ?, NULL, ?, ?, 'overdue', 1, 1, 'Good, brakes tight', ?, ?, ?, ?, ?)`,
+  ).run('ln_overdue_1', userIds[2], addDays(today, -16), addDays(today, -2), JSON.stringify(['Footrests']), now, now, now, now);
 
   // Returned on-time loans (5 loans)
   for (let i = 0; i < 5; i++) {
@@ -327,38 +327,38 @@ export function seedDemoData(db: DatabaseSync): void {
     `INSERT INTO loans (
       id, circle_id, item_id, borrower_id, owner_id, start_date, due_date, status,
       safety_acknowledged, first_loan_disclaimer_ack, created_at, updated_at
-    ) VALUES (?, 'circ_kaveri', 'itm_002', 'usr_c101', 'usr_a102', ?, ?, 'requested', 1, 1, ?, ?)`,
-  ).run('ln_req_1', addDays(today, 2), addDays(today, 4), now, now);
+    ) VALUES (?, 'circ_kaveri', 'itm_002', ?, ?, ?, ?, 'requested', 1, 1, ?, ?)`,
+  ).run('ln_req_1', userIds[20], userIds[1], addDays(today, 2), addDays(today, 4), now, now);
 
   // 7. Resolved issue + one open issue
   db.prepare(
     `INSERT INTO issues (
       id, circle_id, loan_id, item_name, raised_by_id, other_party_id, type,
       summary, proposed_fix, mediation_requested, status, resolution_note, created_at, updated_at
-    ) VALUES (?, 'circ_kaveri', 'ln_done_1', 'Prestige 5L Pressure Cooker', 'usr_a301', 'usr_a104', 'damage',
+    ) VALUES (?, 'circ_kaveri', 'ln_done_1', 'Prestige 5L Pressure Cooker', ?, ?, 'damage',
       'Small dent noticed on rubber gasket edge after return.', 'replace', 0, 'resolved',
       'Both agreed borrower replaces ₹90 gasket privately; cooker tested fine.', ?, ?)`,
-  ).run('iss_resolved_1', now, now);
+  ).run('iss_resolved_1', userIds[10], userIds[5], now, now);
 
   db.prepare(
     `INSERT INTO issue_messages (id, issue_id, author_id, author_name, body, is_mediator, created_at)
-     VALUES ('imsg_1', 'iss_resolved_1', 'usr_a104', 'Karthik', 'Happy to drop off a new Prestige gasket at Block A lobby tomorrow.', 0, ?)`,
-  ).run(now);
+     VALUES ('imsg_1', 'iss_resolved_1', ?, 'Karthik', 'Happy to drop off a new Prestige gasket at Block A lobby tomorrow.', 0, ?)`,
+  ).run(userIds[5], now);
 
   // 8. Request board + popular missing items (for admin shelf insight)
-  const reqs = [
-    ['req_1', 'usr_b201', 'Need a drill Saturday 9 to 11', 'tools', 2, 2, 'Hanging curtain rod'],
-    ['req_2', 'usr_c101', 'Pressure washer for balcony moss', 'cleaning', 3, 5, 'Monsoon cleanup'],
-    ['req_3', 'usr_d101', 'Pressure washer for car parking', 'cleaning', 4, 4, 'Weekend wash'],
-    ['req_4', 'usr_a301', 'Carpet shampoo machine', 'cleaning', 5, 6, 'Living room rug'],
-    ['req_5', 'usr_a201', 'ஏணி வேண்டும் (12 ft ladder)', 'tools', 1, 2, 'Fan cleaning'],
-    ['req_6', 'usr_b101', 'Dehumidifier for damp bedroom', 'electronics', 2, 7, 'Monsoon dampness'],
+  const reqs: Array<[string, number, string, string, number, number, string]> = [
+    ['req_1', 12, 'Need a drill Saturday 9 to 11', 'tools', 2, 2, 'Hanging curtain rod'],
+    ['req_2', 20, 'Pressure washer for balcony moss', 'cleaning', 3, 5, 'Monsoon cleanup'],
+    ['req_3', 30, 'Pressure washer for car parking', 'cleaning', 4, 4, 'Weekend wash'],
+    ['req_4', 4, 'Carpet shampoo machine', 'cleaning', 5, 6, 'Living room rug'],
+    ['req_5', 2, 'ஏணி வேண்டும் (12 ft ladder)', 'tools', 1, 2, 'Fan cleaning'],
+    ['req_6', 10, 'Dehumidifier for damp bedroom', 'electronics', 2, 7, 'Monsoon dampness'],
   ];
-  for (const [rid, uid, q, cat, fromOff, toOff, note] of reqs) {
+  for (const [rid, uidx, q, cat, fromOff, toOff, note] of reqs) {
     db.prepare(
       `INSERT INTO requests (id, circle_id, requester_id, query_text, category, needed_from, needed_until, notes, status, share_token_hash, expires_at, created_at)
        VALUES (?, 'circ_kaveri', ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?)`,
-    ).run(rid, uid, q, cat, addDays(today, Number(fromOff)), addDays(today, Number(toOff)), note, hashToken(`shr_${rid}`), addDays(today, 14) + 'T23:59:59Z', now);
+    ).run(rid, userIds[uidx], q, cat, addDays(today, fromOff), addDays(today, toOff), note, hashToken(`shr_${rid}`), addDays(today, 14) + 'T23:59:59Z', now);
   }
 
   // 9. Circle notice
